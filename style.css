@@ -1,0 +1,704 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap');
+
+:root {
+    --primary-color: #006837;
+    /* State Life Green */
+    --secondary-color: #fbd305;
+    /* Gold */
+    --accent-color: #0a4d2b;
+    /* Darker Green */
+    --text-dark: #1a1a1a;
+    --text-light: #f4f4f4;
+    --bg-light: #ffffff;
+    --bg-soft: #f9fbf9;
+    --glass-bg: rgba(255, 255, 255, 0.8);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'JameelNooriNastaliq', 'Noto Nastaliq Urdu', sans-serif;
+    color: var(--text-dark);
+    background: var(--bg-light);
+    line-height: 1.6;
+    direction: rtl;
+    /* Urdu Website */
+    text-align: right;
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+.urdu-text {
+    font-family: 'JameelNooriNastaliq', 'Noto Nastaliq Urdu', serif;
+    line-height: 2.2;
+    /* Better line height for Nastaliq */
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition);
+}
+
+ul {
+    list-style: none;
+}
+
+/* Scroll Behavior */
+html {
+    scroll-behavior: smooth;
+}
+
+/* --- Navigation --- */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1.5rem 5%;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: var(--transition);
+}
+
+nav.scrolled {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    padding: 1rem 5%;
+    box-shadow: var(--shadow);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo img {
+    height: 60px;
+    width: auto;
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(0, 104, 55, 0.2);
+}
+
+.logo-text {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    letter-spacing: -0.5px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 3rem;
+}
+
+.nav-links li a {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--text-dark);
+}
+
+.nav-links li a:hover {
+    color: var(--primary-color);
+}
+
+.nav-btn {
+    background: var(--primary-color);
+    color: white !important;
+    padding: 0.8rem 2rem;
+    border-radius: 50px;
+    box-shadow: 0 5px 15px rgba(0, 104, 55, 0.3);
+}
+
+.nav-btn:hover {
+    background: var(--accent-color);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 104, 55, 0.4);
+}
+
+/* --- Hero Section --- */
+.hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 5%;
+    overflow: hidden;
+    background: linear-gradient(135deg, #006837 0%, #0a4d2b 100%);
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('takaful_hero_image.png');
+    /* Will be set with JS or local link after renaming */
+    background-size: cover;
+    background-position: center;
+    opacity: 0.3;
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 900px;
+    color: white;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 4rem;
+    margin-bottom: 2rem;
+    line-height: 1.5;
+    text-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    animation: slideUp 1s ease forwards;
+}
+
+.hero p {
+    font-size: 1.5rem;
+    margin-bottom: 3rem;
+    opacity: 0.9;
+    animation: slideUp 1s ease 0.2s forwards;
+    opacity: 0;
+}
+
+.hero-btns {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    animation: slideUp 1s ease 0.4s forwards;
+    opacity: 0;
+}
+
+.btn {
+    padding: 1rem 3rem;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background: var(--secondary-color);
+    color: var(--text-dark);
+}
+
+.btn-primary:hover {
+    background: #ffffff;
+    transform: scale(1.05);
+}
+
+.btn-secondary {
+    border: 2px solid white;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* --- Sections --- */
+section {
+    padding: 100px 5%;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.section-header h2 {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.section-header .line {
+    width: 100px;
+    height: 5px;
+    background: var(--secondary-color);
+    margin: 0 auto;
+    border-radius: 5px;
+}
+
+/* --- Plans Grid --- */
+.plans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.plan-card {
+    background: white;
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    border: 1px solid #f0f0f0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    cursor: pointer;
+}
+
+.plan-card:hover {
+    transform: translateY(-15px);
+    border-color: var(--primary-color);
+    box-shadow: 0 20px 40px rgba(0, 104, 55, 0.15);
+}
+
+.plan-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--bg-soft);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.plan-card h3 {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+}
+
+.plan-card p {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+.plan-link {
+    color: var(--primary-color);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+}
+
+/* --- About Abdul Mateen --- */
+.about-section {
+    background: var(--bg-soft);
+    display: flex;
+    align-items: center;
+    gap: 80px;
+    border-radius: 50px;
+    margin: 0 5% 100px;
+    padding: 80px;
+}
+
+.about-image {
+    flex: 1;
+    position: relative;
+}
+
+.about-image img {
+    width: 100%;
+    border-radius: 30px;
+    box-shadow: var(--shadow);
+}
+
+.about-image::after {
+    content: '';
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 100%;
+    height: 100%;
+    border: 5px solid var(--secondary-color);
+    border-radius: 30px;
+    z-index: -1;
+}
+
+.about-content {
+    flex: 1.5;
+}
+
+.about-content h4 {
+    color: var(--secondary-color);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.about-content h2 {
+    font-size: 3rem;
+    margin-bottom: 30px;
+    color: var(--primary-color);
+}
+
+.about-content p {
+    font-size: 1.2rem;
+    color: #444;
+    margin-bottom: 30px;
+}
+
+/* --- Contact Info Bar --- */
+.contact-bar {
+    background: var(--primary-color);
+    color: white;
+    padding: 60px 10%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    border-radius: 30px;
+    margin: 0 5% 100px;
+    gap: 40px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.contact-item i {
+    font-size: 2.5rem;
+    color: var(--secondary-color);
+}
+
+.contact-item-text h5 {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+    opacity: 0.8;
+}
+
+.contact-item-text p {
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+/* --- Footer --- */
+footer {
+    background: #000;
+    color: white;
+    padding: 100px 5% 50px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 80px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 80px;
+    margin-bottom: 50px;
+}
+
+.footer-brand h2 {
+    font-size: 2rem;
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+}
+
+.footer-brand p {
+    opacity: 0.7;
+    max-width: 300px;
+}
+
+.footer-links h4 {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+}
+
+.footer-links li {
+    margin-bottom: 15px;
+}
+
+.footer-links li a {
+    opacity: 0.7;
+}
+
+.footer-links li a:hover {
+    opacity: 1;
+    color: var(--secondary-color);
+    padding-right: 10px;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    opacity: 0.6;
+}
+
+/* --- Animations --- */
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.animate {
+    opacity: 0;
+    transition: 1s ease;
+}
+
+.animate.show {
+    opacity: 1;
+    transform: translateY(0) !important;
+}
+
+.animate-up {
+    transform: translateY(50px);
+}
+
+.animate-right {
+    transform: translateX(-50px);
+}
+
+.animate-left {
+    transform: translateX(50px);
+}
+
+/* --- Detailed Plan Section --- */
+.detailed-plan-section {
+    background: var(--bg-soft);
+}
+
+.badge {
+    background: var(--secondary-color);
+    color: var(--text-dark);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: inline-block;
+}
+
+.plan-details-wrapper {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+    margin-top: 50px;
+}
+
+.plan-main-card {
+    background: white;
+    padding: 50px;
+    border-radius: 40px;
+    box-shadow: var(--shadow);
+}
+
+.plan-header-content h3 {
+    font-size: 2.22rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.plan-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    margin: 40px 0;
+    padding: 30px 0;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.info-item i {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    background: var(--bg-soft);
+    padding: 15px;
+    border-radius: 15px;
+}
+
+.info-item h4 {
+    font-size: 1.1rem;
+    color: #888;
+    margin-bottom: 5px;
+}
+
+.contribution-table-wrapper {
+    margin-top: 30px;
+}
+
+.contribution-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.contribution-table th,
+.contribution-table td {
+    padding: 15px;
+    text-align: right;
+    border-bottom: 1px solid #eee;
+}
+
+.contribution-table th {
+    color: var(--primary-color);
+    font-family: 'JameelNooriNastaliq', serif;
+    font-size: 1.2rem;
+}
+
+.plan-side-features {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.feature-card {
+    background: white;
+    padding: 30px;
+    border-radius: 30px;
+    box-shadow: var(--shadow);
+    border-right: 5px solid var(--primary-color);
+}
+
+.feature-card h4 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.feature-card ul {
+    list-style: none;
+    margin-bottom: 15px;
+}
+
+.feature-card li {
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.feature-card li::before {
+    content: '\f00c';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    color: var(--primary-color);
+    font-size: 0.8rem;
+}
+
+.tip {
+    font-size: 0.9rem;
+    color: #e67e22;
+    font-style: italic;
+}
+
+.btn-sm {
+    padding: 0.6rem 1.5rem;
+    font-size: 1rem;
+}
+
+@media (max-width: 968px) {
+    .plan-details-wrapper {
+        grid-template-columns: 1fr;
+    }
+
+    .plan-info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- Responsive --- */
+@media (max-width: 968px) {
+    .nav-links {
+        display: none;
+    }
+
+    .hero h1 {
+        font-size: 2.8rem;
+    }
+
+    .about-section {
+        flex-direction: column;
+        padding: 40px 20px;
+        gap: 40px;
+    }
+
+    .contact-bar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* --- WhatsApp Float --- */
+.whatsapp-float {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    background: #25d366;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-weight: 700;
+    box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+    z-index: 2000;
+    transition: var(--transition);
+    font-family: 'JameelNooriNastaliq', sans-serif;
+}
+
+.whatsapp-float i {
+    font-size: 2rem;
+}
+
+.whatsapp-float:hover {
+    transform: translateY(-10px) scale(1.05);
+    background: #128c7e;
+    box-shadow: 0 15px 40px rgba(18, 140, 126, 0.5);
+    color: white;
+}
+
+.footer-contact-info p {
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    opacity: 0.8;
+}
+
+@media (max-width: 768px) {
+    .whatsapp-float span {
+        display: none;
+    }
+
+    .whatsapp-float {
+        padding: 15px;
+        bottom: 20px;
+        right: 20px;
+    }
+}
