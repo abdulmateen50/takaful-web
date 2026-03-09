@@ -37,12 +37,13 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Hero Animations
+  // Hero Animations (Certificate)
   const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-  tl.from('.hero h1', { duration: 1.5, y: 50, opacity: 0 })
-    .from('.hero p', { duration: 1, y: 30, opacity: 0 }, '-=0.8')
-    .from('.hero-btns', { duration: 1, y: 20, opacity: 0 }, '-=1');
+  tl.from('.cert-title-top', { duration: 1.2, y: 30, opacity: 0 })
+    .from('.cert-title-main', { duration: 1.5, y: 40, opacity: 0 }, '-=0.8')
+    .from('.cert-body p', { duration: 1, y: 20, opacity: 0, stagger: 0.2 }, '-=1')
+    .from('.hero-btns', { duration: 1, y: 20, opacity: 0 }, '-=0.5');
 
   // Plan Cards Stagger
   gsap.from('.plan-card', {
